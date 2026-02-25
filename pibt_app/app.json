@@ -2,6 +2,9 @@
   "expo": {
     "name": "pibt_app",
     "slug": "pibt_app",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "plugins": [
+      "@react-native-community/datetimepicker"
+    ]
   }
 }
