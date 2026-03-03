@@ -11,6 +11,8 @@ import { Input, Button } from 'react-native-elements';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import api from '../services/api';
+
 const LoginScreen = ({ navigation }) => {
     const [login, setLogin] = useState('');
     const [senha, setSenha] = useState('');

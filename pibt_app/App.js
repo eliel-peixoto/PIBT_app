@@ -6,6 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import LoginScreen from  './screens/LoginScreen';
 import RegisterScreen from './screens/RegisterScreen';
+import HomeScreen from './screens/HomeScreen';
 
 const Stack = createStackNavigator();
 
@@ -15,6 +16,7 @@ export default function App() {
       <Stack.Navigator initialRouteName='Login'>
         <Stack.Screen name='Login' component={LoginScreen} options={{headerShown: false}}/>
         <Stack.Screen name='Cadastro' component={RegisterScreen} options={{headerShown: false}}/>
+        <Stack.Screen name='Home' component={HomeScreen} options={{headerShown: false}}/>
       </Stack.Navigator>
     </NavigationContainer>
   );

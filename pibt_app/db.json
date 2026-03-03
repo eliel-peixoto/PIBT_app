@@ -1,0 +1,22 @@
+{
+  "usuarios": [
+    {
+      "id": "9930",
+      "nome": "Eliel Peixoto Teófilo de Jesus",
+      "cpf": "12345678901",
+      "senha": "123",
+      "membro": true,
+      "dataNascimento": "2008-04-17",
+      "dataBatismo": "2017-03-15",
+      "endereco": {
+        "logradouro": "Primeira Travessa Amaro Duarte",
+        "numero": "171",
+        "complemento": "Do lado do terminal de Tabatinga",
+        "bairro": "Tabatinga",
+        "cidade": "Camaragibe",
+        "estado": "PE",
+        "cep": null
+      }
+    }
+  ]
+}
