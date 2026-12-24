@@ -3,18 +3,18 @@
     {
       "nome": "Eliel Peixoto Teófilo de Jesus",
       "cpf": "12345678901",
-      "senha": "321",
+      "senha": "123",
       "membro": true,
       "dataNascimento": "2008-04-17",
       "dataBatismo": "2017-03-15",
       "endereco": {
         "logradouro": "Rua Arlindo Lopes",
-        "numero": "141",
+        "numero": "126",
         "complemento": null,
         "bairro": "Tabatinga",
         "cidade": "Camaragibe",
         "estado": "PE",
-        "cep": null
+        "cep": "222222"
       },
       "id": "9930"
     }
