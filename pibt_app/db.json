@@ -17,6 +17,24 @@
         "cep": "222222"
       },
       "id": "9930"
+    },
+    {
+      "nome": "Teste teste",
+      "cpf": "09876543211",
+      "senha": "111",
+      "membro": false,
+      "dataNascimento": "2026-12-24",
+      "dataBatismo": null,
+      "endereco": {
+        "logradouro": "Rua Testadora",
+        "numero": "254",
+        "complemento": "Teste de Software",
+        "bairro": "Tester",
+        "cidade": "Gsgsg",
+        "estado": "MG",
+        "cep": null
+      },
+      "id": "8AxEH9n"
     }
   ]
 }

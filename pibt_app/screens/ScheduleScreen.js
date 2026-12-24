@@ -1,20 +1,21 @@
 import React from 'react';
-import { StyleSheet, Text, View, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import { Card } from 'react-native-elements';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialIcons } from '@expo/vector-icons';
 
 import {programacao} from '../data/Schedule'
 
-const ScheduleScreen = () => {
+const ScheduleScreen = ({navigation}) => {
     return (
         <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-            
+        
       {/* HEADER */}
       <LinearGradient
         colors={['#1e3c72', '#2a5298']}
         style={styles.header}
       >
+        <TouchableOpacity onPress={() => navigation.goBack()}><MaterialIcons name='arrow-back' size={22}/></TouchableOpacity>
         <Text style={styles.headerTitle}>Programação da Semana</Text>
         <Text style={styles.headerSubtitle}>
           Acompanhe todos os cultos e atividades
