@@ -1,5 +1,5 @@
-import React from 'react';
-import { StyleSheet, Text, View, ScrollView, Image } from 'react-native';
+import React, {useState} from 'react';
+import { StyleSheet, Text, View, ScrollView, Image, TouchableOpacity, Modal } from 'react-native';
 import { Button, Card } from 'react-native-elements';
 //import {theme} from '../theme/theme';
 import api from '../services/api';
@@ -23,6 +23,7 @@ const HomeScreen = ({ route, navigation }) => {
 
   const { usuarioEncontrado } = route.params;
   const nomeUsuario = usuarioEncontrado.nome;
+  const [modalVisivel, setModalVisivel] = useState(false);
 
   const cultoTerminou = (diaSemana, horaInicio, agora) => {
     const minutosAgora = agora.getHours() * 60 + agora.getMinutes();
@@ -155,6 +156,36 @@ const HomeScreen = ({ route, navigation }) => {
           type="outline"
           containerStyle={{ marginTop: 12 }}
         />
+
+        <TouchableOpacity
+          style={styles.botao} 
+          onPress={() => setModalVisivel(true)}> 
+          <Text style={styles.textoBotao}>Oferta</Text>
+        </TouchableOpacity>
+
+        <Modal
+          visible={modalVisivel}
+          transparent={true}
+          animationType="fade"
+          onRequestClose={() => setModalVisivel(false)}
+        >
+          <View style={styles.modalFundo}>
+
+            <View style={styles.modalContainer}>
+
+                <Text>Esta é minha janela!</Text>
+
+                <TouchableOpacity
+                    onPress={() => setModalVisivel(false)}
+                >
+                    <Text>Fechar</Text>
+                </TouchableOpacity>
+
+            </View>
+
+        </View>
+
+        </Modal>
       </Card>
 
       {/* AÇÕES */}
@@ -188,6 +219,13 @@ const HomeScreen = ({ route, navigation }) => {
 };
 
 const styles = StyleSheet.create({
+  botao: {
+    backgroundColor: '#fff', //'#2a5298',
+    padding: 15,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+
   container: {
     padding: 16,
     paddingBottom: 32,
@@ -282,7 +320,29 @@ const styles = StyleSheet.create({
   logoutButton: {
     backgroundColor: '#C62828',
     borderRadius: 10
-  }
+  },
+
+  modalFundo: {
+        flex: 1,
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+
+    modalContainer: {
+        width: '80%',
+        backgroundColor: '#fff',
+        padding: 25,
+        borderRadius: 15,
+        alignItems: 'center',
+    },
+
+    textoBotao: {
+      color: '#000000',
+      fontSize: 16,
+      fontWeight: 'bold',
+    }
+
 });
 
 export default HomeScreen;
