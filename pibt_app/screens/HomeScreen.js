@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import { StyleSheet, Text, View, ScrollView, Image, TouchableOpacity, Modal } from 'react-native';
-import { Button, Card } from 'react-native-elements';
+import { Button, Card, Input } from 'react-native-elements';
 //import {theme} from '../theme/theme';
 import api from '../services/api';
 import Header from '../components/Header';
@@ -23,7 +23,9 @@ const HomeScreen = ({ route, navigation }) => {
 
   const { usuarioEncontrado } = route.params;
   const nomeUsuario = usuarioEncontrado.nome;
+
   const [modalVisivel, setModalVisivel] = useState(false);
+  const [valorOferta, setValorOferta] = useState('');
 
   const cultoTerminou = (diaSemana, horaInicio, agora) => {
     const minutosAgora = agora.getHours() * 60 + agora.getMinutes();
@@ -174,6 +176,18 @@ const HomeScreen = ({ route, navigation }) => {
             <View style={styles.modalContainer}>
 
                 <Text>Esta é minha janela!</Text>
+
+                <Input 
+                  placeholder='Valor (Ex: R$ 5,00)'
+                  value={valorOferta}
+                  onChangeText={setValorOferta}
+                  containerStyle={styles.inputContainer}
+                  inputStyle={styles.input}
+                />
+
+                <TouchableOpacity>
+                  <Text style={styles.textoBotao}>Continuar</Text>
+                </TouchableOpacity>
 
                 <TouchableOpacity
                     onPress={() => setModalVisivel(false)}
@@ -341,7 +355,16 @@ const styles = StyleSheet.create({
       color: '#000000',
       fontSize: 16,
       fontWeight: 'bold',
-    }
+    },
+
+    inputContainer: {
+        paddingHorizontal: 0,
+        marginBottom: 12
+    },
+
+    input: {
+        fontSize: 16
+    },
 
 });
 
